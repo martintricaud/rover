@@ -37,7 +37,7 @@
   let pitchMin = $state(52)
   let pitchMax = $state(75)
   let source = $state(IMAGES[0])
-  let heard = $state<readonly number[]>([])
+  let heard: readonly number[] = []
   /** In decibels: 0 is the master gain of 1 of the 2017 patch. */
   let volume = $state(0)
   let paused = $state(false)
@@ -246,7 +246,6 @@
       <output>{volume}</output>
     </label>
     <p>{paused ? 'Paused: press a key to resume.' : 'Press a key to pause.'}</p>
-    <p>Pitches under the scanner: <output>{heard.join(' ')}</output></p>
   </form>
 </main>
 
@@ -272,7 +271,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    min-width: 16rem;
+    width: 16rem;
+    font-variant-numeric: tabular-nums;
   }
 
   label {
