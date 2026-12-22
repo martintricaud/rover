@@ -5,6 +5,8 @@
   import { along, segments } from './lib/bezier'
   import type { Segment } from './lib/bezier'
   import { greyOf, pitches, scanLine } from './lib/scanner'
+  import { startVoice } from './lib/voice'
+  import type { Voice } from './lib/voice'
 
   // The canvas and the images of the 2017 sketch are 800 by 698 pixels.
   const WIDTH = 800
@@ -36,6 +38,11 @@
   let pitchMax = $state(75)
   let source = $state(IMAGES[0])
   let heard = $state<readonly number[]>([])
+  /** In decibels: 0 is the master gain of 1 of the 2017 patch. */
+  let volume = $state(0)
+  let paused = $state(false)
+  let voice = $state.raw<Voice>()
+  let starting = false
 
   let canvas = $state<HTMLCanvasElement>()
   let image = $state.raw<HTMLImageElement>()
@@ -99,6 +106,24 @@
       current = false
     }
   })
+
+  // Browsers block audio until a user gesture: the first press starts it.
+  const press = () => {
+    if (starting) return
+    starting = true
+    void startVoice().then((started) => {
+      voice = started
+    })
+  }
+
+  // In 2017, any key paused and resumed the sketch. A key typed into a control sets that control instead.
+  const key = (event: KeyboardEvent) => {
+    if (event.repeat || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return
+    paused = !paused
+  }
+
+  $effect(() => voice?.master(volume))
+  $effect(() => voice?.hear(!paused))
 
   const disc = (context: CanvasRenderingContext2D, at: Pt, radius: number, fill: string) => {
     context.fillStyle = fill
@@ -169,17 +194,21 @@
     let previous = performance.now()
     const step = (now: number) => {
       const drawn = path
-      position = drawn.length === 0 ? 0 : (position + (speed * (now - previous)) / 1000) % drawn.length
+      const moved = paused ? 0 : (speed * (now - previous)) / 1000
+      position = drawn.length === 0 ? 0 : (position + moved) % drawn.length
       previous = now
       const { point, tangent } = along(drawn, position)
       draw(context, drawn, point, tangent)
       if (grey !== undefined) heard = pitches(grey, point, tangent, pitchMin, pitchMax)
+      voice?.play(heard)
       frame = requestAnimationFrame(step)
     }
     let frame = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame)
   })
 </script>
+
+<svelte:window onpointerdowncapture={press} onkeydown={key} />
 
 <main>
   <canvas bind:this={canvas} width={WIDTH} height={HEIGHT} data-container="points"></canvas>
@@ -211,6 +240,12 @@
       <input type="range" min="0" max="127" step="1" bind:value={pitchMax} />
       <output>{pitchMax}</output>
     </label>
+    <label>
+      Volume, in decibels
+      <input type="range" min="-60" max="0" step="1" bind:value={volume} />
+      <output>{volume}</output>
+    </label>
+    <p>{paused ? 'Paused: press a key to resume.' : 'Press a key to pause.'}</p>
     <p>Pitches under the scanner: <output>{heard.join(' ')}</output></p>
   </form>
 </main>
