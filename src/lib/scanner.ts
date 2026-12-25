@@ -4,7 +4,7 @@
  */
 import { GRAY8, intBufferFromImage } from '@thi.ng/pixel'
 import type { IntBuffer } from '@thi.ng/pixel'
-import type { Pt } from 'oldowan'
+import type { Pt } from 'olduvai'
 
 export const SAMPLES = 11
 

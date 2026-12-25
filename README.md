@@ -17,7 +17,7 @@ The sound starts at the first press on the page, and any key pauses or resumes t
 
 ## Development
 
-Rover depends on [oldowan](../oldowan) through `link:../oldowan`, and reads oldowan's built `dist/`. `pnpm build` must run in `../oldowan` before the commands below.
+Rover depends on [olduvai](../olduvai) through `link:../olduvai`, and reads olduvai's built `dist/`. `pnpm build` must run in `../olduvai` before the commands below.
 
 ```sh
 pnpm install
@@ -27,11 +27,11 @@ pnpm test    # unit tests, with Vitest
 pnpm build   # production build in dist/
 ```
 
-The path is built in `src/lib/bezier.ts` and the scanner in `src/lib/scanner.ts`. `src/App.svelte` registers the points with an oldowan host, which moves a point when the user drags it.
+The path is built in `src/lib/bezier.ts` and the scanner in `src/lib/scanner.ts`. `src/App.svelte` registers the points with an olduvai host, which moves a point when the user drags it.
 
 ## Deployment
 
-GitHub Pages serves the `gh-pages` branch, which holds only the files of `dist/`. GitHub cannot build rover, because oldowan's repository is private, so the build runs locally:
+GitHub Pages serves the `gh-pages` branch, which holds only the files of `dist/`. GitHub cannot build rover, because olduvai's repository is private, so the build runs locally:
 
 ```sh
 pnpm build

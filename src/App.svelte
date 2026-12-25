@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { IntBuffer } from '@thi.ng/pixel'
-  import { createHost, displace } from 'oldowan'
-  import type { Placed, Pt } from 'oldowan'
+  import { createHost, displace } from 'olduvai'
+  import type { Placed, Pt } from 'olduvai'
   import { along, segments } from './lib/bezier'
   import type { Segment } from './lib/bezier'
   import { greyOf, pitches, scanLine } from './lib/scanner'

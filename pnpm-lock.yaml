@@ -11,9 +11,9 @@ importers:
       '@thi.ng/pixel':
         specifier: ^7.7.1
         version: 7.7.1
-      oldowan:
-        specifier: link:../oldowan
-        version: link:../oldowan
+      olduvai:
+        specifier: link:../olduvai
+        version: link:../olduvai
       tone:
         specifier: 15.1.22
         version: 15.1.22

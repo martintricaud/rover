@@ -5,7 +5,7 @@
  * An open path starts at the first point and ends at the last; a closed path also uses the side from the
  * last point back to the first.
  */
-import type { Pt } from 'oldowan'
+import type { Pt } from 'olduvai'
 
 /** Start, first control, second control, end. */
 export type Segment = readonly [Pt, Pt, Pt, Pt]

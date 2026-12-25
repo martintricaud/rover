@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@thi.ng/pixel": "^7.7.1",
-    "oldowan": "link:../oldowan",
+    "olduvai": "link:../olduvai",
     "tone": "15.1.22"
   }
 }
