@@ -17,7 +17,7 @@ The sound starts at the first press on the page, and any key pauses or resumes t
 
 ## Development
 
-Rover depends on [olduvai](../olduvai) through `link:../olduvai`, and reads olduvai's built `dist/`. `pnpm build` must run in `../olduvai` before the commands below.
+Rover depends on [olduvai](https://github.com/martintricaud/olduvai), published on npm, which `pnpm install` fetches. To work against a local checkout of olduvai instead, run `pnpm link ../olduvai` here after `pnpm build` there.
 
 ```sh
 pnpm install
